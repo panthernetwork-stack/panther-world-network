@@ -1,0 +1,55 @@
+{
+  "name": "Post",
+  "type": "object",
+  "properties": {
+    "performer_id": {
+      "type": "string",
+      "description": "ID of the performer who created the post"
+    },
+    "performer_name": {
+      "type": "string"
+    },
+    "performer_image": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string",
+      "description": "Post text content",
+      "maxLength": 2000
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Optional image attached to the post"
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional description",
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "performer_id",
+    "content"
+  ],
+  "rls": {
+    "create": {
+      "data.performer_id": "{{user.id}}"
+    },
+    "read": {},
+    "update": {
+      "data.performer_id": "{{user.id}}"
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.performer_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

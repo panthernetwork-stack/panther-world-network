@@ -1,0 +1,87 @@
+{
+  "name": "TokenDistribution",
+  "type": "object",
+  "properties": {
+    "performer_id": {
+      "type": "string",
+      "description": "ID of the performer receiving tokens"
+    },
+    "performer_name": {
+      "type": "string",
+      "description": "Name of the performer"
+    },
+    "admin_id": {
+      "type": "string",
+      "description": "ID of the admin who distributed"
+    },
+    "admin_name": {
+      "type": "string",
+      "description": "Name of the admin"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Number of tokens distributed"
+    },
+    "token_symbol": {
+      "type": "string",
+      "default": "PWN",
+      "description": "Token symbol"
+    },
+    "show_id": {
+      "type": "string",
+      "description": "Show ID if distributed during a live show"
+    },
+    "show_title": {
+      "type": "string",
+      "description": "Show title if during a live show"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Reason or note for the distribution",
+      "maxLength": 500
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "completed",
+        "failed"
+      ],
+      "default": "completed",
+      "description": "Distribution status"
+    }
+  },
+  "required": [
+    "performer_id",
+    "amount"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.performer_id": "{{user.id}}"
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

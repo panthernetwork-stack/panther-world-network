@@ -1,0 +1,70 @@
+{
+  "name": "ChatMessage",
+  "type": "object",
+  "properties": {
+    "show_id": {
+      "type": "string",
+      "description": "ID of the show"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "ID of the user sending the message"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Name of the user"
+    },
+    "user_image": {
+      "type": "string",
+      "description": "User profile image"
+    },
+    "message": {
+      "type": "string",
+      "description": "Chat message content",
+      "maxLength": 300
+    },
+    "message_type": {
+      "type": "string",
+      "enum": [
+        "text",
+        "gift",
+        "system"
+      ],
+      "default": "text"
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional description",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "show_id",
+    "user_id",
+    "user_name",
+    "message"
+  ],
+  "rls": {
+    "create": {
+      "data.user_id": "{{user.id}}"
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

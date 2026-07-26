@@ -1,0 +1,85 @@
+{
+  "name": "Transaction",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID of the user"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "coin_purchase",
+        "gift_sent",
+        "gift_received",
+        "subscription",
+        "withdrawal"
+      ],
+      "description": "Transaction type"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Amount in coins or USD"
+    },
+    "description": {
+      "type": "string",
+      "description": "Transaction description"
+    },
+    "related_user_id": {
+      "type": "string",
+      "description": "Related user (e.g., performer receiving gift)"
+    },
+    "related_user_name": {
+      "type": "string"
+    },
+    "payment_provider": {
+      "type": "string",
+      "description": "stripe or paypal"
+    },
+    "payment_id": {
+      "type": "string",
+      "description": "External payment ID"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "pending",
+        "failed"
+      ],
+      "default": "completed"
+    }
+  },
+  "required": [
+    "user_id",
+    "type",
+    "amount"
+  ],
+  "rls": {
+    "create": {
+      "data.user_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "name": "Show",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Show title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Show description"
+    },
+    "performer_id": {
+      "type": "string",
+      "description": "ID of the performer"
+    },
+    "performer_name": {
+      "type": "string",
+      "description": "Name of the performer"
+    },
+    "performer_image": {
+      "type": "string",
+      "description": "Performer profile image"
+    },
+    "scheduled_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the show is scheduled"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "live",
+        "ended"
+      ],
+      "default": "scheduled",
+      "description": "Show status"
+    },
+    "thumbnail": {
+      "type": "string",
+      "description": "Show thumbnail image"
+    },
+    "viewer_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Current viewer count"
+    },
+    "stream_url": {
+      "type": "string",
+      "description": "Video stream URL or 'browser-camera' for built-in streaming"
+    },
+    "live_frame_url": {
+      "type": "string",
+      "description": "Latest frame URL for browser-camera streams"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "music",
+        "talk",
+        "entertainment",
+        "gaming",
+        "lifestyle",
+        "other"
+      ],
+      "default": "entertainment"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "description": "Expected duration in minutes"
+    }
+  },
+  "required": [
+    "title",
+    "performer_id",
+    "performer_name"
+  ],
+  "rls": {
+    "create": {
+      "$and": [
+        {
+          "data.performer_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "is_performer": true
+          }
+        }
+      ]
+    },
+    "read": {},
+    "update": {
+      "$or": [
+        {
+          "data.performer_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.performer_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

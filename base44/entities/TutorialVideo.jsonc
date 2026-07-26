@@ -1,0 +1,40 @@
+{
+  "name": "TutorialVideo",
+  "type": "object",
+  "properties": {
+    "tutorial_id": {
+      "type": "string",
+      "description": "ID matching the tutorial entry (e.g. '0', 'h1', '1', '7')"
+    },
+    "video_url": {
+      "type": "string",
+      "description": "URL of the uploaded tutorial video"
+    },
+    "title": {
+      "type": "string",
+      "description": "Title of the video"
+    }
+  },
+  "required": [
+    "tutorial_id",
+    "video_url"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

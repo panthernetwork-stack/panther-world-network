@@ -1,0 +1,81 @@
+{
+  "name": "BannedUser",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID of banned user"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "banned_by": {
+      "type": "string",
+      "description": "Admin/moderator who issued ban"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Reason for ban"
+    },
+    "ban_type": {
+      "type": "string",
+      "enum": [
+        "temporary",
+        "permanent"
+      ],
+      "default": "temporary"
+    },
+    "banned_until": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When ban expires (for temporary bans)"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional additional details about the ban",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "user_id",
+    "banned_by",
+    "reason",
+    "ban_type"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

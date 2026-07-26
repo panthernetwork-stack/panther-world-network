@@ -1,0 +1,33 @@
+{
+  "name": "IntroVideo",
+  "type": "object",
+  "properties": {
+    "video_url": {
+      "type": "string",
+      "description": "URL of the intro video"
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional description",
+      "maxLength": 1000
+    }
+  },
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

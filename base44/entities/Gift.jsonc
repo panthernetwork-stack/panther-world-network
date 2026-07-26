@@ -1,0 +1,93 @@
+{
+  "name": "Gift",
+  "type": "object",
+  "properties": {
+    "from_user_id": {
+      "type": "string",
+      "description": "ID of the sender"
+    },
+    "from_user_name": {
+      "type": "string",
+      "description": "Name of the sender"
+    },
+    "to_performer_id": {
+      "type": "string",
+      "description": "ID of the performer receiving the gift"
+    },
+    "to_performer_name": {
+      "type": "string",
+      "description": "Name of the performer"
+    },
+    "show_id": {
+      "type": "string",
+      "description": "ID of the show (if sent during a show)"
+    },
+    "gift_type": {
+      "type": "string",
+      "enum": [
+        "rose",
+        "heart",
+        "diamond",
+        "crown",
+        "star",
+        "rocket",
+        "panther_cat",
+        "panther_ring",
+        "panther_jet",
+        "panther_car",
+        "panther_yacht",
+        "panther_castle"
+      ],
+      "description": "Type of gift"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Value of the gift"
+    },
+    "message": {
+      "type": "string",
+      "description": "Optional message with the gift"
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional description of the gift",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "from_user_id",
+    "to_performer_id",
+    "gift_type",
+    "amount"
+  ],
+  "rls": {
+    "create": {
+      "data.from_user_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.from_user_id": "{{user.id}}"
+        },
+        {
+          "data.to_performer_id": "{{user.id}}"
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

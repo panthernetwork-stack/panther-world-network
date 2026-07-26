@@ -1,0 +1,72 @@
+{
+  "name": "Follow",
+  "type": "object",
+  "properties": {
+    "fan_id": {
+      "type": "string",
+      "description": "ID of the fan"
+    },
+    "fan_name": {
+      "type": "string",
+      "description": "Name of the fan"
+    },
+    "performer_id": {
+      "type": "string",
+      "description": "ID of the performer being followed"
+    },
+    "performer_name": {
+      "type": "string",
+      "description": "Name of the performer"
+    },
+    "performer_image": {
+      "type": "string",
+      "description": "Performer profile image"
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional note about this follow relationship",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "fan_id",
+    "performer_id"
+  ],
+  "rls": {
+    "create": {
+      "data.fan_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.fan_id": "{{user.id}}"
+        },
+        {
+          "data.performer_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.fan_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
